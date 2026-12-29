@@ -1,0 +1,50 @@
+REZA'S LITTLE ADVENTURE — COMPLETE PLAYABLE VERSION
+==================================================
+
+Cara menjalankan:
+1. Extract ZIP ke folder baru, jangan mencampurkan file dengan project buku.
+2. Buka folder di VS Code dan gunakan Live Server pada index.html.
+   Bisa juga membuka index.html langsung di browser desktop.
+3. HP: gunakan browser dalam posisi landscape. Untuk akses dari HP,
+   sajikan folder melalui web server yang dapat dijangkau HP atau hosting.
+   Tidak perlu menginstal framework, Python, atau aset tambahan.
+
+Kontrol:
+- HP: tombol arah (tahan untuk berjalan), A untuk interaksi.
+- Laptop: WASD / panah; E atau Space untuk interaksi.
+- Pause: tombol II di pojok kanan atas.
+
+Lima level:
+1. The Little Town — kumpulkan 5 hati yang tersebar di kota, lalu tekan A di NEXT.
+2. Cat Village — dekati setiap kucing, tekan A untuk memberi makan.
+   Kelima kucing masing-masing memberi 1 hati. Tekan A di NEXT.
+3. Basketball Court — pergi ke lingkaran SHOOT, tekan A untuk mulai membidik,
+   tekan A lagi saat penunjuk berada di zona hijau. Masukkan 5 bola.
+   Tembakan gagal bisa diulang tanpa penalti. Tekan A di NEXT.
+4. Chasing Sunsets — dekati lima simbol kamera dan tekan A untuk mengambil
+   foto virtual pemandangan. Tekan A di NEXT.
+5. Somewhere With You — buka dua surat kenangan, kemudian dekati Maul dan
+   tekan A untuk mendapat hati terakhir dan kejutan ulang tahun.
+
+Total: 5 + 5 + 5 + 5 + 3 = 23 hati.
+Hati dibawa dari satu level ke level berikutnya; refresh browser akan
+mengulang petualangan dari awal. Foto di level 4 adalah objek virtual,
+bukan foto yang diambil dari kamera HP atau album asli.
+
+Cara mengedit:
+- index.html: judul, teks pembuka, elemen HUD dan tombol.
+- style.css: warna, ukuran layar permainan, kontrol, dialog dan confetti.
+- script.js:
+  * LEVEL DATA (bagian awal): nama level, posisi misi, karakter, target hati.
+  * number69() dan character(): sprite Reza dan Maul.
+  * drawTown(), drawVillage(), drawCourt(), drawScenery(), drawGarden():
+    gambar peta tiap level.
+  * SHOT_PERIOD, SHOT_ZONE_START, SHOT_ZONE_END: kecepatan dan lebar zona hijau basket.
+  * shoot() dan aimPosition(): mekanisme tembakan basket.
+  * update(), interact(), enterLevel(), transition(), finish():
+    logika game, alur misi, transisi, dan dialog penutup.
+- Jika mengubah target hati, sesuaikan juga jumlah objek misi dan kondisi
+  penyelesaian agar total akhir tetap 23.
+
+Versi ini memakai HTML Canvas, CSS dan JavaScript murni (tanpa CDN).
+Grafis pixel art digambar dengan kode, jadi tidak membutuhkan file gambar.
